@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ur_editverse</title>
+    <link rel="shortcut icon" href="/logo.jpg" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body.light {
+        background-color: white;
+        color: black;
+      }
+      body.dark {
+        background-color: black;
+        color: white;
+      }
+
+      /* Fade-in animation */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      /* Click effect */
+      .click-anim:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+      }
+    </style>
+  </head>
+
+  <body class="dark transition-colors duration-500">
+    <!-- Header -->
+    <header class="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <img src="/logo.jpg" alt="ur_editverse logo" class="h-12 w-12 object-contain rounded-lg" />
+        <div>
+          <div class="font-bold text-xl tracking-wide">ur_editverse</div>
+          <div class="text-sm opacity-70">creative tutorials | transitions | effects</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button onclick="toggleTheme()" class="px-3 py-1 rounded border border-gray-400 text-sm click-anim">
+          Light/Dark
+        </button>
+        <button onclick="toggleLang()" class="px-3 py-1 rounded border border-gray-400 text-sm click-anim">
+          عربي / English
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="relative">
+      <div class="w-full h-[420px] md:h-[520px] overflow-hidden flex items-center justify-center relative bg-gradient-to-br from-purple-900 via-black to-blue-900">
+        <div class="absolute inset-0 bg-black/40"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-8 py-12 flex flex-col md:flex-row items-center gap-10">
+          <div class="flex-1 text-left">
+            <div class="mb-2 uppercase text-sm tracking-wider opacity-70">ur_editverse</div>
+
+            <h1 id="headline" class="text-3xl md:text-5xl font-extrabold leading-tight">
+              Learn. Create. Evolve.
+              <span class="block text-blue-400">Your edit journey starts here.</span>
+            </h1>
+
+            <p class="mt-4 text-sm opacity-80 max-w-md">
+              Tutorials, transitions, and effects using CapCut, After Effects, and more.  
+              Elevate your edits — one video at a time.
+            </p>
+
+            <div class="mt-6 flex items-center gap-4">
+              <a href="#contact" class="inline-block bg-white text-black px-5 py-2 rounded-md font-semibold text-sm click-anim">
+                Contact
+              </a>
+              <a href="https://www.youtube.com/@ur_editverse" target="_blank" class="inline-block border border-white/30 px-5 py-2 rounded-md font-semibold text-sm hover:bg-white/10 transition click-anim">
+                YouTube
+              </a>
+            </div>
+          </div>
+
+          <div class="w-48 h-48 md:w-64 md:h-64 rounded-xl overflow-hidden bg-gray-900 flex-shrink-0 shadow-2xl">
+            <img src="/logo.jpg" alt="Profile" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Social Links -->
+    <section id="socials" class="max-w-6xl mx-auto px-6 py-10 flex flex-wrap gap-3 opacity-0">
+      <a href="https://www.youtube.com/@ur_editverse" target="_blank" class="px-4 py-2 border border-white/10 rounded-md text-sm hover:bg-white/5 transition click-anim">YouTube</a>
+      <a href="https://www.instagram.com/ur.editverse/" target="_blank" class="px-4 py-2 border border-white/10 rounded-md text-sm hover:bg-white/5 transition click-anim">Instagram</a>
+      <a href="https://www.tiktok.com/@ur_editverse" target="_blank" class="px-4 py-2 border border-white/10 rounded-md text-sm hover:bg-white/5 transition click-anim">TikTok</a>
+      <a href="https://www.facebook.com/profile.php?id=61581855478799" target="_blank" class="px-4 py-2 border border-white/10 rounded-md text-sm hover:bg-white/5 transition click-anim">Facebook</a>
+    </section>
+
+    <!-- Bio / About -->
+    <section class="max-w-4xl mx-auto px-6 py-12 text-center">
+      <h2 class="text-2xl font-bold mb-4">About ur_editverse</h2>
+      <p class="text-sm opacity-80 leading-relaxed max-w-2xl mx-auto">
+        At <strong>ur_editverse</strong>, we make editing fun, simple, and inspiring.
+        From beginner-friendly CapCut transitions to powerful After Effects breakdowns,
+        you’ll find everything to level up your creative process.
+        <br /><br />
+        Join the journey — every edit tells a story.
+      </p>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="max-w-4xl mx-auto px-6 py-12">
+      <h2 id="contactTitle" class="text-2xl font-bold mb-4">Message Us</h2>
+      <form class="space-y-4">
+        <input type="text" placeholder="Your Name" id="nameInput" class="w-full px-4 py-2 border rounded-md text-black" />
+        <input type="email" placeholder="Your Email" id="emailInput" class="w-full px-4 py-2 border rounded-md text-black" />
+        <textarea placeholder="Your Message" id="messageInput" class="w-full px-4 py-2 border rounded-md text-black" rows="5"></textarea>
+        <button type="submit" class="px-6 py-2 bg-white text-black rounded-md click-anim">Send</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 mt-8">
+      <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img src="/logo.jpg" alt="logo small" class="h-10 w-10 object-contain" />
+          <div>
+            <div class="font-bold">ur_editverse</div>
+            <div class="text-xs opacity-70">Learn • Create • Evolve</div>
+          </div>
+        </div>
+        <div class="text-sm opacity-70">
+          © <span id="year"></span> ur_editverse — tutorials that inspire.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Theme toggle
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+        document.body.classList.toggle("light");
+      }
+
+      // Language toggle
+      let arabic = false;
+      function toggleLang() {
+        arabic = !arabic;
+        document.getElementById("headline").innerHTML = arabic
+          ? "تعلم. أنشئ. تطوّر. <span class='block text-blue-400'>رحلتك في المونتاج تبدأ من هنا.</span>"
+          : "Learn. Create. Evolve. <span class='block text-blue-400'>Your edit journey starts here.</span>";
+
+        document.getElementById("contactTitle").innerText = arabic ? "تواصل معنا" : "Message Us";
+        document.getElementById("nameInput").placeholder = arabic ? "اسمك" : "Your Name";
+        document.getElementById("emailInput").placeholder = arabic ? "بريدك الإلكتروني" : "Your Email";
+        document.getElementById("messageInput").placeholder = arabic ? "رسالتك" : "Your Message";
+      }
+
+      // Animate social section when loaded
+      window.addEventListener("load", () => {
+        const socials = document.getElementById("socials");
+        socials.classList.add("fade-in");
+        socials.style.opacity = "1";
+      });
+
+      // Set year
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
